@@ -5,9 +5,9 @@ Independent product management case study and interactive prototype for **USA Po
 > **Status:** v1 / Open for Feedback (not affiliated with or endorsed by USA Powerlifting).
 
 ## Artifacts
-- **PRD:** 
-- **Prototype:** `index.html` — ()
-- **Dataset:** `qualifying_totals.json` - (
+- **PRD:** PRD Qualifying Total Finder 
+- **Prototype:** `index.html` 
+- **Dataset:** `qualifying_totals.json` 
 
 ## What's Next / Known Gaps
 - Validate edge cases (division/age-group overlap, kg-to-lbs rounding, and meet-tier changes)
