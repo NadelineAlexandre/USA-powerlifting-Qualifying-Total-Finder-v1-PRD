@@ -7,7 +7,7 @@ Independent product management case study and interactive prototype for **USA Po
 ## Artifacts
 - **PRD:** PRD Qualifying Total Finder 
 - **Prototype:** `index.html` 
-- **Dataset:** `qualifying_totals.json` 
+- **Dataset:** `sample_qualifying_totals.json` 
 
 ## What's Next / Known Gaps
 - Validate edge cases (division/age-group overlap, kg-to-lbs rounding, and meet-tier changes)
