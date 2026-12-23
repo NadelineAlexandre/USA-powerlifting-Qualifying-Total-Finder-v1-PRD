@@ -5,7 +5,7 @@ Independent product management case study and interactive prototype for **USA Po
 > **Status:** v1 / Open for Feedback (not affiliated with or endorsed by USA Powerlifting).
 
 ## Artifacts
-- **PRD:** PRD Qualifying Total Finder 
+- **PRD:** PRD Qualifying Total Finder.pdf
 - **Prototype:** `index.html` 
 - **Dataset:** `sample_qualifying_totals.json` 
 
