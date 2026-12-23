@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualifying Total Finder</title>
+<meta name="description" content="Find your powerlifting qualifying total in four selections. Portfolio redesign case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#E9EBED;      /* gym floor grey */
+  --paper:#FFFFFF;
+  --ink:#1C2024;
+  --steel:#566069;
+  --line:#C5CBD1;
+  --plate:#C8202E;      /* calibrated red plate */
+  --plate-dark:#8F1520;
+  --focus:#1F4FA3;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--floor:#15181B;--paper:#1F2327;--ink:#F1F3F4;--steel:#A6AFB7;--line:#3A4148;--plate:#E0404D;--plate-dark:#A62431;--focus:#7DA6F0}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 1.0625rem/1.5 var(--body);min-height:100vh}
+.wrap{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.sample{background:var(--plate);color:#fff;font-weight:600;font-size:.9rem;padding:.5rem 1rem;text-align:center}
+.sample[hidden]{display:none}
+header{padding:1.5rem 0 1rem}
+h1{font:700 clamp(2.5rem,11vw,3.75rem)/.95 var(--display);margin:0 0 .75rem;letter-spacing:.005em}
+header p{margin:0;color:var(--steel);max-width:30rem}
+.bar{display:flex;align-items:center;height:14px;margin:1.25rem 0 0}
+.bar i{display:block;height:100%}
+.bar .collar{width:10px;background:var(--steel)}
+.bar .p{width:12px;background:var(--plate);border-radius:2px;margin-right:2px;height:14px}
+.bar .p.tall{height:14px}
+.bar .shaft{flex:1;height:5px;background:var(--steel);border-radius:0 3px 3px 0}
+
+form{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.25rem 1rem 1rem;margin-top:1.25rem}
+.step{display:grid;grid-template-columns:2rem 1fr;column-gap:.75rem;margin-bottom:1.1rem}
+.step .n{font:700 1.75rem/1 var(--display);color:var(--plate);padding-top:1.7rem}
+.step.off .n{color:var(--line)}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+select{
+  width:100%;min-height:3.25rem;padding:.6rem 2.5rem .6rem .85rem;font:inherit;color:var(--ink);
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23566069' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  border:2px solid var(--steel);border-radius:6px;appearance:none;-webkit-appearance:none;cursor:pointer
+}
+select:disabled{background-color:var(--floor);border-color:var(--line);color:var(--steel);cursor:not-allowed;opacity:.75}
+select:focus-visible,button:focus-visible,.plates button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hint{font-size:.9rem;color:var(--steel);margin:.25rem 0 0}
+.reset{background:none;border:0;color:var(--steel);font:600 1rem var(--body);text-decoration:underline;min-height:2.75rem;padding:0 .25rem;cursor:pointer}
+.reset:hover{color:var(--ink)}
+
+#result{margin-top:1.25rem;scroll-margin-top:1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--plate);border-radius:6px;padding:1.25rem 1rem}
+.card h2{font:600 1.25rem/1.2 var(--display);margin:0 0 .25rem;letter-spacing:.02em;color:var(--steel)}
+.summary{margin:0 0 1rem;color:var(--steel)}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.t{border:1px solid var(--line);border-radius:6px;padding:.75rem}
+.t b{display:block;font:700 clamp(2.5rem,13vw,3.75rem)/1 var(--display)}
+.t span{font-weight:600;color:var(--steel)}
+.msg{border-left:6px solid var(--steel)}
+.msg p{margin:0}
+.msg a{color:var(--focus);font-weight:600}
+.ref{margin:1rem 0 0;font-size:.95rem}
+.ref a{color:var(--focus);font-weight:600}
+
+.rate{margin-top:1rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.rate p{margin:0 0 .5rem;font-weight:600}
+.plates{display:flex;gap:.25rem}
+.plates button{background:none;border:0;padding:.15rem;min-width:3rem;min-height:3rem;cursor:pointer;border-radius:50%}
+.plates svg{width:100%;height:100%;display:block}
+.plates .face{fill:var(--line);transition:fill .12s}
+.plates button.on .face{fill:var(--plate)}
+.plates .ring{fill:none;stroke:var(--paper);stroke-width:2;opacity:.8}
+.plates .hole{fill:var(--paper)}
+.thanks{margin:.5rem 0 0;color:var(--steel);min-height:1.5em}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--steel);max-width:16.5rem}
+footer{margin-top:2rem;font-size:.85rem;color:var(--steel)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:700px){.wrap{max-width:38rem}}
+</style>
+</head>
+<body>
+<div class="sample" id="sample" hidden>Prototype using sample numbers. These are not official USAPL qualifying totals.</div>
+<div class="wrap">
+<header>
+  <h1>Find your qualifying total</h1>
+  <p>Pick your gender, equipment, division and weight class. Your total shows up right below.</p>
+  <div class="bar" aria-hidden="true"><i class="collar"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="shaft"></i></div>
+</header>
+
+<form id="finder" onsubmit="return false" autocomplete="off">
+  <div class="step" id="s1"><span class="n" aria-hidden="true">1</span><div>
+    <label for="gender">Gender</label><select id="gender"></select>
+    <p class="hint" id="gender-hint" hidden>Mixed (MX) uses the same weight classes as Female.</p>
+  </div></div>
+  <div class="step off" id="s2"><span class="n" aria-hidden="true">2</span><div>
+    <label for="equipment">Equipment type</label><select id="equipment" disabled></select>
+  </div></div>
+  <div class="step off" id="s3"><span class="n" aria-hidden="true">3</span><div>
+    <label for="division">Age bracket or division</label><select id="division" disabled></select>
+  </div></div>
+  <div class="step off" id="s4"><span class="n" aria-hidden="true">4</span><div>
+    <label for="wclass">Weight class</label><select id="wclass" disabled></select>
+  </div></div>
+  <button type="button" class="reset" id="reset">Start over</button>
+</form>
+
+<section id="result" aria-live="polite"></section>
+
+<section class="rate" id="rate" hidden aria-labelledby="rate-q">
+  <p id="rate-q">Was this way of finding your qualifying total quick and helpful?</p>
+  <div class="plates" role="radiogroup" aria-labelledby="rate-q" id="plates"></div>
+  <div class="scale" aria-hidden="true"><span>Not smooth</span><span>Very smooth</span></div>
+  <p class="thanks" id="thanks"></p>
+</section>
+
+<footer>
+  <p>Redesign proposal for a portfolio case study. Totals are loaded from <code>qualifying_totals.json</code> and need to be checked against the official chart before each registration cycle. <span id="ver"></span></p>
+</footer>
+</div>
+
+<script type="application/json" id="fallback-data">{"meta": {"version": "0.1.0-sample", "last_verified": "SAMPLE DATA - not yet verified", "sample_data": true, "source_url": "https://www.usapowerlifting.com/", "support_email": "support@email.com", "note": "Totals are in kg. null = no qualifying total required. Replace SAMPLE values with official USAPL totals and set sample_data to false."}, "genders": [{"id": "F", "label": "Female"}, {"id": "MX", "label": "Mixed (MX)"}, {"id": "M", "label": "Male"}], "equipment": [{"id": "raw", "label": "Raw"}, {"id": "equipped", "label": "Equipped"}], "divisions": [{"id": "subjr", "label": "Sub-Junior"}, {"id": "jr", "label": "Junior"}, {"id": "open", "label": "Open"}, {"id": "m1", "label": "Master 1"}, {"id": "m2", "label": "Master 2"}, {"id": "m3", "label": "Master 3"}, {"id": "adaptive", "label": "Adaptive Athlete"}], "weight_classes": {"F": ["43", "47", "52", "57", "63", "69", "76", "84", "84+"], "M": ["53", "59", "66", "74", "83", "93", "105", "120", "120+"]}, "classes_for": {"F": "F", "MX": "F", "M": "M"}, "totals": {"F": {"raw": {"subjr": {"43": 170.0, "47": 182.5, "52": 195.0, "57": 212.5, "63": 225.0, "69": 237.5, "76": 250.0, "84": 262.5, "84+": null}, "jr": {"43": 190.0, "47": 205.0, "52": 217.5, "57": 237.5, "63": 252.5, "69": 265.0, "76": 280.0, "84": 295.0, "84+": 310.0}, "open": {"43": 200.0, "47": 215.0, "52": 230.0, "57": 250.0, "63": 265.0, "69": 280.0, "76": 295.0, "84": 310.0, "84+": 325.0}, "m1": {"43": 185.0, "47": 200.0, "52": 215.0, "57": 232.5, "63": 247.5, "69": 260.0, "76": 275.0, "84": 287.5, "84+": 302.5}, "m2": {"43": 170.0, "47": 182.5, "52": 195.0, "57": 212.5, "63": 225.0, "69": 237.5, "76": 250.0, "84": 262.5, "84+": 275.0}, "m3": {"43": 152.5, "47": 162.5, "52": 175.0, "57": 190.0, "63": 202.5, "69": 212.5, "76": 225.0, "84": 235.0, "84+": 247.5}, "adaptive": {"43": 140.0, "47": 150.0, "52": 160.0, "57": 175.0, "63": 185.0, "69": 195.0, "76": 207.5, "84": 217.5, "84+": 227.5}}, "equipped": {"subjr": {"43": 212.5, "47": 227.5, "52": 245.0, "57": 265.0, "63": 282.5, "69": 297.5, "76": 312.5, "84": 330.0, "84+": null}, "jr": {"43": 237.5, "47": 255.0, "52": 272.5, "57": 297.5, "63": 315.0, "69": 332.5, "76": 350.0, "84": 367.5, "84+": 385.0}, "open": {"43": 250.0, "47": 270.0, "52": 287.5, "57": 312.5, "63": 330.0, "69": 350.0, "76": 370.0, "84": 387.5, "84+": 405.0}, "m1": {"43": 232.5, "47": 250.0, "52": 267.5, "57": 290.0, "63": 307.5, "69": 325.0, "76": 342.5, "84": 360.0, "84+": 377.5}, "m2": {"43": 212.5, "47": 227.5, "52": 245.0, "57": 265.0, "63": 282.5, "69": 297.5, "76": 312.5, "84": 330.0, "84+": 345.0}, "m3": {"43": null, "47": null, "52": null, "57": null, "63": null, "69": null, "76": null, "84": null, "84+": null}, "adaptive": {"43": null, "47": null, "52": null, "57": null, "63": null, "69": null, "76": null, "84": null, "84+": null}}}, "MX": {"same_as": "F"}, "M": {"raw": {"subjr": {"53": 280.0, "59": 310.0, "66": 340.0, "74": 375.0, "83": 405.0, "93": 430.0, "105": 455.0, "120": 475.0, "120+": null}, "jr": {"53": 312.5, "59": 347.5, "66": 380.0, "74": 417.5, "83": 450.0, "93": 480.0, "105": 507.5, "120": 532.5, "120+": 555.0}, "open": {"53": 330.0, "59": 365.0, "66": 400.0, "74": 440.0, "83": 475.0, "93": 505.0, "105": 535.0, "120": 560.0, "120+": 585.0}, "m1": {"53": 307.5, "59": 340.0, "66": 372.5, "74": 410.0, "83": 442.5, "93": 470.0, "105": 497.5, "120": 520.0, "120+": 545.0}, "m2": {"53": 280.0, "59": 310.0, "66": 340.0, "74": 375.0, "83": 405.0, "93": 430.0, "105": 455.0, "120": 475.0, "120+": 497.5}, "m3": {"53": 250.0, "59": 277.5, "66": 305.0, "74": 335.0, "83": 360.0, "93": 385.0, "105": 407.5, "120": 425.0, "120+": 445.0}, "adaptive": {"53": 230.0, "59": 255.0, "66": 280.0, "74": 307.5, "83": 332.5, "93": 352.5, "105": 375.0, "120": 392.5, "120+": 410.0}}, "equipped": {"subjr": {"53": 350.0, "59": 387.5, "66": 425.0, "74": 467.5, "83": 505.0, "93": 537.5, "105": 567.5, "120": 595.0, "120+": null}, "jr": {"53": 392.5, "59": 432.5, "66": 475.0, "74": 522.5, "83": 565.0, "93": 600.0, "105": 635.0, "120": 665.0, "120+": 695.0}, "open": {"53": 412.5, "59": 455.0, "66": 500.0, "74": 550.0, "83": 595.0, "93": 630.0, "105": 670.0, "120": 700.0, "120+": 730.0}, "m1": {"53": 382.5, "59": 425.0, "66": 465.0, "74": 512.5, "83": 552.5, "93": 587.5, "105": 622.5, "120": 650.0, "120+": 680.0}, "m2": {"53": 350.0, "59": 387.5, "66": 425.0, "74": 467.5, "83": 505.0, "93": 537.5, "105": 567.5, "120": 595.0, "120+": 622.5}, "m3": {"53": null, "59": null, "66": null, "74": null, "83": null, "93": null, "105": null, "120": null, "120+": null}, "adaptive": {"53": null, "59": null, "66": null, "74": null, "83": null, "93": null, "105": null, "120": null, "120+": null}}}}}</script>
+<script>
+(function(){
+  var KG_TO_LB = 2.20462;
+  var $ = function(id){return document.getElementById(id)};
+  var D, sel = {g:$("gender"),e:$("equipment"),d:$("division"),w:$("wclass")};
+  var steps = {e:$("s2"),d:$("s3"),w:$("s4")};
+
+  function load(){
+    return fetch("qualifying_totals.json",{cache:"no-cache"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .catch(function(){ return JSON.parse($("fallback-data").textContent); });
+  }
+
+  function fill(select, placeholder, items){
+    select.innerHTML = "";
+    var o = document.createElement("option");
+    o.value = ""; o.textContent = placeholder; select.appendChild(o);
+    items.forEach(function(it){
+      var opt = document.createElement("option");
+      opt.value = it.id; opt.textContent = it.label; select.appendChild(opt);
+    });
+  }
+  function lock(key, locked){
+    sel[key].disabled = locked;
+    steps[key].classList.toggle("off", locked);
+  }
+  function clearFrom(key){
+    var order = ["e","d","w"], i = order.indexOf(key);
+    order.slice(i).forEach(function(k){
+      var ph = {e:"Select equipment",d:"Select division",w:"Select weight class"}[k];
+      fill(sel[k], ph, []); lock(k, true);
+    });
+    $("result").innerHTML = ""; $("rate").hidden = true;
+  }
+  function label(list,id){ return list.filter(function(x){return x.id===id})[0].label; }
+  function totalsFor(g){
+    var t = D.totals[g];
+    return t.same_as ? D.totals[t.same_as] : t;
+  }
+  function lb(n){ return n*KG_TO_LB; }
+  function fmt(n){ return (Math.round(n*10)/10).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:1}); }
+
+  function show(){
+    var g = sel.g.value, e = sel.e.value, d = sel.d.value, w = sel.w.value;
+    var out = $("result"), kg;
+    try { kg = totalsFor(g)[e][d][w]; } catch(_){ kg = null; }
+    var summary = label(D.genders,g)+", "+label(D.equipment,e)+", "+label(D.divisions,d)+", "+w+" kg";
+    if(kg === null || kg === undefined){
+      out.innerHTML = '<div class="card msg"><h2>'+summary+'</h2><p>No qualifying total required for this division and weight class. Please connect with <a href="mailto:'+D.meta.support_email+'">'+D.meta.support_email+'</a> if you have questions about qualifying totals.</p></div>';
+    } else {
+      out.innerHTML = '<div class="card"><h2>Your qualifying total</h2><p class="summary">'+summary+'</p>'+
+        '<div class="totals"><div class="t"><b>'+fmt(kg)+'</b><span>kg</span></div>'+
+        '<div class="t"><b>'+fmt(lb(kg))+'</b><span>lbs</span></div></div>'+
+        '<p class="ref">Want the full table? <a href="'+D.meta.source_url+'" target="_blank" rel="noopener">View the original USAPL chart</a>.</p></div>';
+    }
+    rateApi.reset();
+    $("rate").hidden = false;
+    out.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"nearest"});
+  }
+
+  function init(data){
+    D = data;
+    $("sample").hidden = !D.meta.sample_data;
+    $("ver").textContent = "Data version " + D.meta.version + ". Last verified: " + D.meta.last_verified + ".";
+    fill(sel.g, "Select gender", D.genders);
+    clearFrom("e");
+
+    sel.g.addEventListener("change", function(){
+      clearFrom("e");
+      $("gender-hint").hidden = sel.g.value !== "MX";
+      if(!sel.g.value) return;
+      fill(sel.e, "Select equipment", D.equipment); lock("e", false);
+    });
+    sel.e.addEventListener("change", function(){
+      clearFrom("d");
+      if(!sel.e.value) return;
+      fill(sel.d, "Select division", D.divisions); lock("d", false);
+    });
+    sel.d.addEventListener("change", function(){
+      clearFrom("w");
+      if(!sel.d.value) return;
+      var classes = D.weight_classes[D.classes_for[sel.g.value]];
+      var wc = classes.map(function(c){
+        var kgNum = parseFloat(c), plus = c.indexOf("+")>-1;
+        return {id:c, label:c+" kg ("+fmt(lb(kgNum))+(plus?"+":"")+" lb)"};
+      });
+      fill(sel.w, "Select weight class", wc); lock("w", false);
+    });
+    sel.w.addEventListener("change", function(){
+      $("result").innerHTML = ""; $("rate").hidden = true;
+      if(sel.w.value) show();
+    });
+    $("reset").addEventListener("click", function(){
+      sel.g.value = ""; $("gender-hint").hidden = true; clearFrom("e"); sel.g.focus();
+    });
+  }
+
+  /* Five calibrated red plates rating.
+     Saved anonymously to a Google Form (free, results land in a Google Sheet).
+     Leave url empty to keep ratings on-screen only. See README for setup. */
+  var RATING_FORM = {
+    url: "",                       // e.g. https://docs.google.com/forms/d/e/FORM_ID/formResponse
+    fields: {
+      rating: "",                  // e.g. entry.1234567890
+      result: ""                   // e.g. entry.0987654321 (optional: "total" or "no total required")
+    }
+  };
+
+  var rateApi = (function(){
+    var box = $("plates"), btns = [], val = 0, locked = false;
+    var words = ["","Not smooth at all","A bit clunky","Okay","Smooth","Very smooth"];
+    for(var i=1;i<=5;i++){
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role","radio"); b.setAttribute("aria-checked","false");
+      b.setAttribute("aria-label", i+" of 5 plates: "+words[i]);
+      b.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="face" cx="20" cy="20" r="19"/><circle class="ring" cx="20" cy="20" r="14"/><circle class="hole" cx="20" cy="20" r="4"/></svg>';
+      (function(n,btn){
+        btn.addEventListener("mouseenter", function(){ if(!locked) paint(n); });
+        btn.addEventListener("focus", function(){ if(!locked) paint(n); });
+        btn.addEventListener("click", function(){ if(!locked) submit(n); });
+      })(i,b);
+      box.appendChild(b); btns.push(b);
+    }
+    function paint(n){ btns.forEach(function(x,j){ x.classList.toggle("on", j<n); }); }
+    function submit(n){
+      val = n; locked = true; paint(n);
+      btns.forEach(function(x,j){ x.setAttribute("aria-checked", String(j+1===n)); x.disabled = true; });
+      var saving = RATING_FORM.url && RATING_FORM.fields.rating;
+      if(saving){
+        var body = new URLSearchParams();
+        body.append(RATING_FORM.fields.rating, String(n));
+        if(RATING_FORM.fields.result){
+          body.append(RATING_FORM.fields.result, $("result").querySelector(".msg") ? "no total required" : "total");
+        }
+        fetch(RATING_FORM.url, {method:"POST", mode:"no-cors", body:body}).catch(function(){});
+        $("thanks").textContent = "Thanks. You gave it "+n+" of 5 plates, and your rating was saved anonymously.";
+      } else {
+        $("thanks").textContent = "Thanks. You gave it "+n+" of 5 plates. (Prototype: ratings are not saved yet.)";
+      }
+    }
+    box.addEventListener("mouseleave", function(){ paint(val); });
+    box.addEventListener("focusout", function(){ paint(val); });
+    return { reset:function(){
+      val = 0; locked = false; paint(0); $("thanks").textContent = "";
+      btns.forEach(function(x){ x.disabled = false; x.setAttribute("aria-checked","false"); });
+    }};
+  })();
+
+  load().then(init);
+})();
+</script>
+</body>
+</html>
